@@ -24,7 +24,7 @@
 
 <!-- SEO Meta Tags -->
 <meta name="description" content="초등 교과서 4,000+ 어휘 수록! 에빙하우스 간격 반복 학습 원리로 한글 단어를 장기기억에 각인시키는 교육용 퀴즈. Korean Elementary Vocabulary Game | Soosooland">
-<meta name="keywords" content="모음스쿨, 수수랜드, Soosooland, 초등 어휘 퀴즈, 초등 교과서 단어, 한글 학습 게임, 에빙하우스 반복학습, Korean vocabulary game, Hangul study">
+<meta name="keywords" content="모음스쿨, 수수랜드, Soosooland, 초등 어휘 퀴즈, 초등 교과서 단어, 한글 학습 게임, 에빙하우스 반복학습, Korean  game, Hangul study">
 <meta name="author" content="Soosooland">
 
 <!-- Open Graph -->
@@ -110,14 +110,14 @@ body {
 
   .back-button:active {transform: scale(0.92);transition: transform 0.1s;}
 
-  #lang-toggle {
-    color: var(--white-color);
+#lang-toggle {
+    color: var(--primary-color);
     font-size: 1rem;
     cursor: pointer;
     z-index: 100;
     display: flex;
     background: var(--bg-color);
-    border: 1px solid var(--white-color);
+    border: 1px solid  var(--primary-color);
     border-radius: 10px;
     padding: 6px 8px;
     gap: 4px;
@@ -131,11 +131,6 @@ body {
   body.en .lang-ko { display: none; }
   body.ko .lang-en { display: none; }
 
-h2 { font-size:1.3em; color: var(--primary-color); }
-.banner-title {
-    margin: 0;
-    font-size: 0;
-}
 
 header {
   min-height: auto;
@@ -144,20 +139,65 @@ header {
   max-width: 800px;
 }
 
-.banner-title img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 5px auto 20px;
-  max-width: 800px;
-  border-radius: 10px;  
-}
 
 header > div {
   color:var(--black-color);
   line-height: 140%;
   margin:30px auto;
 }
+  
+header > .banner {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 4.5 / 1;
+  margin: 5px auto 20px; 
+  background: var(--banner-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4cqw;
+  box-sizing: border-box;
+  border-radius: 10px;
+  line-height: 1.1;
+  font-family: 'Jua', sans-serif;
+}
+
+
+.banner {
+  overflow: hidden; 
+}
+.banner img {
+  align-self: flex-end;      /* 그림을 배너 바닥에 붙임 */
+  height: 100%;
+  width: 22cqw;
+  object-fit: contain;
+  object-position: bottom;   /* 그림 안에서도 아래쪽 기준으로 맞춤 */
+}
+
+
+.banner-ko {
+  font-family: 'Jua', sans-serif;
+  font-size: 10cqw;
+  color: var(--banner-ko, #87eded);
+  font-weight: normal;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.35cqw var(--banner-ko, #87eded);
+  paint-order: stroke fill;
+}
+.banner-en {
+  font-family: 'Jua', sans-serif;
+  font-size: 5cqw;
+  letter-spacing: 0.6cqw;
+  color: var(--banner-en, white);
+  font-weight: normal;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.2cqw var(--banner-en, white);
+  paint-order: stroke fill;
+}
+
+h2 { font-size:1.3em; color: var(--primary-color); }
+
+
 
 /* 학습 안내 섹션 */
 .learning-guide {
@@ -540,10 +580,15 @@ body { padding: 10px; }
  </div><!--lang-toggle  -->
 </div> <!-- .toolbar -->
 
-
 <header>
-<h1 class="lang-ko banner-title"><img src="https://soosooland.com/dict/banner2.jpeg" alt="모음 사전"></h1>
-<h1 class="lang-en banner-title"><img src="https://soosooland.com/dict/banner2.jpeg" alt="Moeum Dict"></h1>
+<div class="banner">
+  <img src="https://soosooland.com/dict/zzinileft.png" alt="">
+  <div>
+    <div class="banner-ko">모음 스쿨</div>
+    <div class="banner-en">Moeum school</div>
+  </div>
+  <img src="https://soosooland.com/dict/zziniright.png" alt="">
+</div>
 <h2 class="lang-ko">1학년 교과서 낱말부터 차근차근 퀴즈로 공부해요!</h2>
 <h2 class="lang-en">Learn words from 1st-grade textbooks, step by step, with quizzes!</h2>
 
@@ -774,16 +819,19 @@ body { padding: 10px; }
   <p>© 2025 Han Soosoo. All rights reserved. 
 </footer>
 
+
+
 <script>
 const dailyThemes = {
-1: { bg: '#145454', white: '#F7F5F0', black: '#2A2320', primary: '#B8C46F', sub: '#6B7A3F', accent: '#f7b2e3', name: '월요일' },
-2: { bg: '#145454', white: '#F7F5F0', black: '#2A2320', primary: '#D08A5A', sub: '#A85432', accent: '#5AB8D0', name: '화요일' },
-3: { bg: '#145454', white: '#F8F6FA', black: '#241F2B', primary: '#fcdd95', sub: '#C8A24A', accent: '#a5cbfa', name: '수요일' },
-4: { bg: '#145454', white: '#F8F6FA', black: '#241F2B', primary: '#ffaaa1', sub: '#9B4A4A', accent: '#6FD0B8', name: '목요일' },
-5: { bg: '#145454', white: '#F8F6FA', black: '#241F2B', primary: '#9A8FBF', sub: '#4E3F73', accent: '#C5D08F', name: '금요일' },
-6: { bg: '#145454', white: '#F4F6F5', black: '#1B2B2B', primary: '#91b2c7', sub: '#2F4B5C', accent: '#E8956F', name: '토요일' },
-0: { bg: '#145454', white: '#F4F6F5', black: '#1B2B2B', primary: '#7FA89A', sub: '#355F56', accent: '#c18ff2', name: '일요일' }
+1: { bg: '#1B3A52', white: '#F4F6F5', black: '#1B2B2B', primary: '#91b2c7', sub: '#4F7C99', accent: '#E8956F', name: '월요일' }, // 짙은 남청
+2: { bg: '#1F4A3E', white: '#F4F6F5', black: '#1B2B2B', primary: '#7FA89A', sub: '#4C8577', accent: '#F2A65A', name: '화요일' }, // 짙은 숲초록
+3: { bg: '#3B4A22', white: '#F7F5F0', black: '#2A2320', primary: '#B8C46F', sub: '#6B7A3F', accent: '#f7b2e3', name: '수요일' }, // 짙은 올리브
+4: { bg: '#4A2B1E', white: '#F7F5F0', black: '#2A2320', primary: '#D08A5A', sub: '#A85432', accent: '#5AB8D0', name: '목요일' }, // 짙은 갈색
+5: { bg: '#24305A', white: '#F8F6FA', black: '#241F2B', primary: '#fcdd95', sub: '#C8A24A', accent: '#a5cbfa', name: '금요일' }, // 짙은 남색
+6: { bg: '#5C2B38', white: '#F8F6FA', black: '#241F2B', primary: '#ffaaa1', sub: '#C46A6A', accent: '#6FD0B8', name: '토요일' }, // 짙은 와인색
+0: { bg: '#2E2650', white: '#F8F6FA', black: '#241F2B', primary: '#9A8FBF', sub: '#6B5CA0', accent: '#C5D08F', name: '일요일' } // 짙은 보라
 };
+
 
 function applyDailyTheme() {
   const today = new Date().getDay();
@@ -1498,6 +1546,26 @@ window.addEventListener('load', () => {
   updateStats();
   updateTodaySection();
 });
+
+(function () {
+  const BANNER_COLORS = {
+    1: { bg: '#91b2c7', ko: '#1B3A52', en: '#bd5322' },
+    2: { bg: '#7FA89A', ko: '#1F4A3E', en: '#F2A65A' },
+    3: { bg: '#B8C46F', ko: '#3B4A22', en: '#f000aa' },
+    4: { bg: '#b37042', ko: '#4A2B1E', en: '#9bd2e0' },
+    5: { bg: '#d4a63b', ko: '#24305A', en: '#4e8cd9' },
+    6: { bg: '#ffaaa1', ko: '#5C2B38', en: '#83f2d7' },
+    0: { bg: '#9A8FBF', ko: '#2E2650', en: '#C5D08F' }
+  };
+const p = new URLSearchParams(location.search).get('day');
+  const d = p !== null ? Number(p) : new Date().getDay();
+  const bc = BANNER_COLORS[d] || BANNER_COLORS[new Date().getDay()];
+  const rs = document.documentElement.style;
+  rs.setProperty('--banner-bg', bc.bg);
+  rs.setProperty('--banner-ko', bc.ko);
+  rs.setProperty('--banner-en', bc.en);
+})();
+
 </script>
 
 </body>
