@@ -120,9 +120,9 @@ body {
     border: 1px solid  var(--primary-color);
     border-radius: 10px;
     padding: 6px 8px;
+    margin-right: 30px;
     gap: 4px;
   }
-
   
   #lang-toggle:hover { 
   background: var(--bg-color);
@@ -196,8 +196,6 @@ header > .banner {
 }
 
 h2 { font-size:1.3em; color: var(--primary-color); }
-
-
 
 /* 학습 안내 섹션 */
 .learning-guide {
@@ -347,7 +345,7 @@ h2 { font-size:1.3em; color: var(--primary-color); }
   color: var(--black-color);
   padding: 20px;
   margin: 10px auto;
-  width: 90%;
+  width: 100%;
   max-width: 800px;
   border-radius: 12px;
   cursor: pointer;
@@ -372,6 +370,9 @@ h2 { font-size:1.3em; color: var(--primary-color); }
 
 .accordion-header.active .arrow {
   transform: rotate(180deg);
+}
+.accordion-header.active {
+  background: var(--primary-color);
 }
 
 /* 아코디언에 복습/공부 뱃지 */
@@ -405,11 +406,11 @@ h2 { font-size:1.3em; color: var(--primary-color); }
 .grade-section {
   background-color: var(--bg-color);
   color: var(--white-color);
-  width: 90%;
+  width: 100%;
   max-width: 800px;
   border-radius: 12px;
-  margin: 0 auto 20px;
-  padding: 20px;
+  margin: 0 auto 10px;
+  padding: 0;
 }
 
 .game-buttons {
@@ -430,20 +431,20 @@ h2 { font-size:1.3em; color: var(--primary-color); }
 }
 
 .game-button {
-  flex: 0 0 200px;
+  flex: 0 0 auto;
   height: 45px;
-  padding: 12px 0;
-  font-size: 1.2em;     
+  padding: 0 14px;     
+  font-size: 1.1em;     
   font-weight: 500;     
   cursor: pointer;
   border: none;
-  background-color: var(--primary-color);
+  background: var(--primary-color);
   color: var(--black-color);
   border-radius: 12px;
   display: inline-flex;
-  justify-content: center;
+  justify-content: flex-start; 
+  text-align: left;            
   align-items: center;
-  text-align: center;
   transition: all 0.3s ease;
 }
 
@@ -543,7 +544,7 @@ header { display: flow-root; height: auto !important; }
 
 @media (max-width: 499px) {
   .grade-section, .accordion-header {
-    width: 95%;
+    width: 100%;
   }
   .accordion-header {
     font-size: 1.2em;
